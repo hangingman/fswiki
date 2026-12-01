@@ -35,3 +35,7 @@ primary_region = 'nrt'
 
 [env]
   DB_DRIVER = "mysql"
+
+[[mounts]]
+  source = "fswiki_data"
+  destination = "/data"

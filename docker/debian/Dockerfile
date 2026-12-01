@@ -50,4 +50,4 @@ RUN cpm install -L /app/local --without-develop --without-test
 COPY . /app
 
 # 4. アプリケーションを実行
-CMD ["./env-exec", "/app/local/bin/starman", "--listen", ":8080", "app.psgi"]
+CMD ["sh", "./docker/debian/entrypoint.sh", "./env-exec", "/app/local/bin/starman", "--listen", ":8080", "app.psgi"]

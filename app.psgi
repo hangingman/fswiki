@@ -36,7 +36,7 @@ builder {
 	my $wiki = Wiki->new('setup.dat', $env);
 	my $dir = $wiki->config('session_dir', $wiki->config('log_dir'));
 	my $limit = $wiki->config('session_limit') || 30;
-	my $secret = $wiki->config('secret') || create_uuid(UUID_V4);
+	my $secret = $ENV{'FSWIKI_SECRET'} || $wiki->config('secret') || create_uuid(UUID_V4);
 
 	# PSGIを呼び出す前のPlack側の準備
 	enable Session => (
